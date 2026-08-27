@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Creator Boost — ferramentas gratuitas para criadores de conteúdo.">
+<title>Creator Boost 🚀</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#07070b;
+  color:#fff;
+  min-height:100vh;
+}
+header{
+  padding:28px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,#09090f,#15152b);
+  border-bottom:1px solid #29293d;
+}
+header h1{
+  font-size:38px;
+  color:#8b5cf6;
+  text-shadow:0 0 20px #8b5cf688;
+}
+header p{color:#aaa;margin-top:8px}
+
+.container{
+  width:min(1100px,92%);
+  margin:30px auto;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:18px;
+}
+
+.card{
+  background:#111118;
+  border:1px solid #28283a;
+  border-radius:16px;
+  padding:22px;
+  transition:.25s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:#8b5cf6;
+  box-shadow:0 0 25px #8b5cf622;
+}
+.card h2{font-size:20px;margin-bottom:8px}
+.card p{color:#999;font-size:14px;margin-bottom:15px}
+
+textarea,input,select{
+  width:100%;
+  background:#08080d;
+  color:#fff;
+  border:1px solid #303044;
+  border-radius:10px;
+  padding:12px;
+  margin:7px 0;
+  outline:none;
+}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{
+  border-color:#8b5cf6;
+}
+
+button{
+  border:0;
+  border-radius:10px;
+  padding:12px 15px;
+  margin-top:7px;
+  background:#8b5cf6;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+button:hover{
+  background:#a78bfa;
+  transform:scale(1.02);
+}
+
+.result{
+  margin-top:12px;
+  padding:12px;
+  background:#09090e;
+  border-radius:10px;
+  border:1px solid #252538;
+  color:#ddd;
+  white-space:pre-wrap;
+  line-height:1.5;
+}
+
+.full{
+  grid-column:1/-1;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:15px;
+}
+.stat{
+  background:#09090e;
+  padding:15px;
+  border-radius:10px;
+  text-align:center;
+}
+.stat strong{
+  display:block;
+  font-size:24px;
+  color:#a78bfa;
+}
+
+footer{
+  text-align:center;
+  padding:30px 15px;
+  color:#777;
+  font-size:13px;
+}
+
+@media(max-width:600px){
+  header h1{font-size:30px}
+  .stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🚀 CREATOR BOOST</h1>
+  <p>Ferramentas gratuitas para criadores de conteúdo</p>
+</header>
+
+<main class="container">
+
+<div class="grid">
+
+<!-- 1 TÍTULOS -->
+<section class="card">
+<h2>🎯 Títulos Virais</h2>
+<p>Crie sugestões de títulos para seus vídeos.</p>
+
+<select id="tituloTema">
+<option>Free Fire</option>
+<option>Minecraft</option>
+<option>Roblox</option>
+<option>Gaming</option>
+<option>YouTube Shorts</option>
+</select>
+
+<input id="tituloAssunto" placeholder="Digite o assunto do vídeo">
+
+<button onclick="gerarTitulos()">Gerar títulos</button>
+
+<div id="titulos" class="result"></div>
+</section>
+
+
+<!-- 2 HASHTAGS -->
+<section class="card">
+<h2>🔥 Hashtags</h2>
+<p>Gere hashtags relacionadas ao seu conteúdo.</p>
+
+<input id="hashTema" placeholder="Ex: Free Fire">
+
+<button onclick="gerarHashtags()">Gerar hashtags</button>
+
+<div id="hashtags" class="result"></div>
+</section>
+
+
+<!-- 3 PALAVRAS-CHAVE -->
+<section class="card">
+<h2>🏷️ Palavras-chave</h2>
+<p>Crie palavras-chave para ajudar na descoberta do vídeo.</p>
+
+<input id="keyTema" placeholder="Ex: sensibilidade Free Fire">
+
+<button onclick="gerarKeywords()">Gerar palavras-chave</button>
+
+<div id="keywords" class="result"></div>
+</section>
+
+
+<!-- 4 DESCRIÇÃO -->
+<section class="card">
+<h2>📝 Descrição</h2>
+<p>Gere uma descrição inicial para seu vídeo.</p>
+
+<input id="descTema" placeholder="Tema do vídeo">
+<input id="descCanal" placeholder="Nome do canal">
+
+<button onclick="gerarDescricao()">Gerar descrição</button>
+
+<div id="descricao" class="result"></div>
+</section>
+
+
+<!-- 5 GAMING -->
+<section class="card full">
+<h2>🎮 Modo Gaming</h2>
+<p>Escolha o jogo para receber sugestões específicas.</p>
+
+<select id="jogo">
+<option>Free Fire</option>
+<option>Minecraft</option>
+<option>Roblox</option>
+</select>
+
+<button onclick="modoGaming()">Gerar ideias</button>
+
+<div id="gaming" class="result"></div>
+</section>
+
+
+<!-- 6 CALCULADORA -->
+<section class="card">
+<h2>📊 Crescimento do Canal</h2>
+<p>Faça uma estimativa simples de crescimento.</p>
+
+<input id="inscritos" type="number" placeholder="Inscritos atuais">
+<input id="ganho" type="number" placeholder="Novos inscritos por dia">
+<input id="dias" type="number" placeholder="Quantidade de dias">
+
+<button onclick="calcularCrescimento()">Calcular</button>
+
+<div id="crescimento" class="result"></div>
+</section>
+
+
+<!-- 7 IDEIAS SHORTS -->
+<section class="card">
+<h2>💡 Ideias para Shorts</h2>
+<p>Gere ideias rápidas para vídeos curtos.</p>
+
+<select id="shortTema">
+<option>Free Fire</option>
+<option>Minecraft</option>
+<option>Roblox</option>
+<option>Gaming</option>
+</select>
+
+<button onclick="gerarShorts()">Gerar ideias</button>
+
+<div id="shorts" class="result"></div>
+</section>
+
+
+<!-- 8 COPIAR TUDO -->
+<section class="card full">
+<h2>📱 Copiar Tudo</h2>
+<p>Junte os resultados gerados e copie para a área de transferência.</p>
+
+<button onclick="copiarTudo()">📋 Copiar todos os resultados</button>
+
+<div id="copia" class="result">
+Gere alguma ferramenta acima primeiro.
+</div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  🚀 Creator Boost • Ferramentas para criadores • Use com responsabilidade
+</footer>
+
+
+<script>
+
+function limpar(texto){
+  return texto.trim() || "meu vídeo";
+}
+
+
+/* 1 — TÍTULOS */
+
+function gerarTitulos(){
+
+  const tema=document.getElementById("tituloTema").value;
+  const assunto=limpar(document.getElementById("tituloAssunto").value);
+
+  const lista=[
+    `🔥 EU NÃO ACREDITEI NO QUE ACONTECEU — ${assunto}`,
+    `😱 O SEGREDO QUE MUDOU MEU ${tema}`,
+    `🚨 TESTEI ${assunto} E DEU NISSO...`,
+    `🤯 ISSO É POSSÍVEL NO ${tema}?`,
+    `💀 O MAIOR ERRO QUE TODO JOGADOR COMETE`,
+    `🎯 COMO EU CONSEGUI ISSO EM ${tema}`,
+    `⚡ VOCÊ PRECISA TESTAR ISSO!`,
+    `👀 OLHA O QUE ACONTECEU NO FINAL...`
+  ];
+
+  document.getElementById("titulos").innerText=lista.join("\n\n");
+
+}
+
+
+/* 2 — HASHTAGS */
+
+function gerarHashtags(){
+
+  const tema=limpar(document.getElementById("hashTema").value);
+
+  const tags=[
+    `#${tema.replace(/\s+/g,"")}`,
+    "#gaming",
+    "#gamer",
+    "#gameplay",
+    "#shorts",
+    "#youtubeshorts",
+    "#viral",
+    "#games",
+    "#brasil",
+    "#dicas",
+    "#tutorial",
+    "#youtube"
+  ];
+
+  document.getElementById("hashtags").innerText=tags.join(" ");
+}
+
+
+/* 3 — KEYWORDS */
+
+function gerarKeywords(){
+
+  const tema=limpar(document.getElementById("keyTema").value);
+
+  const palavras=[
+    tema,
+    `${tema} 2026`,
+    `${tema} dicas`,
+    `${tema} tutorial`,
+    `${tema} gameplay`,
+    `${tema} shorts`,
+    `${tema} atualizado`,
+    `${tema} melhor configuração`,
+    `${tema} como fazer`,
+    `${tema} brasileiro`,
+    `${tema} fácil`,
+    `${tema} novidades`
+  ];
+
+  document.getElementById("keywords").innerText=palavras.join(", ");
+}
+
+
+/* 4 — DESCRIÇÃO */
+
+function gerarDescricao(){
+
+  const tema=limpar(document.getElementById("descTema").value);
+  const canal=limpar(document.getElementById("descCanal").value);
+
+  const texto=
+`🔥 Neste vídeo do canal ${canal}, você vai conferir tudo sobre ${tema}!
+
+🎮 Se você curte conteúdo de games, dicas, novidades e Shorts, acompanhe o canal.
+
+👍 Gostou do vídeo? Deixe seu like e inscreva-se para acompanhar os próximos conteúdos!
+
+💬 Comente sua opinião abaixo.
+
+#gaming #shorts #youtube`;
+
+  document.getElementById("descricao").innerText=texto;
+}
+
+
+/* 5 — MODO GAMING */
+
+function modoGaming(){
+
+  const jogo=document.getElementById("jogo").value;
+
+  const ideias={
+    "Free Fire":[
+      "Teste uma configuração diferente de sensibilidade",
+      "Mostre uma partida usando apenas uma arma",
+      "Faça um desafio de capa",
+      "Compare duas configurações",
+      "Mostre uma jogada inesperada"
+    ],
+
+    "Minecraft":[
+      "Encontre uma seed diferente",
+      "Faça um desafio de sobrevivência",
+      "Construa algo em poucos minutos",
+      "Teste uma mecânica curiosa",
+      "Mostre uma descoberta rara"
+    ],
+
+    "Roblox":[
+      "Teste um jogo novo",
+      "Faça um desafio dentro do jogo",
+      "Mostre uma mecânica curiosa",
+      "Compare dois jogos",
+      "Tente completar uma missão difícil"
+    ]
+  };
+
+  document.getElementById("gaming").innerText=
+    ideias[jogo].map((x,i)=>`${i+1}. ${x}`).join("\n\n");
+}
+
+
+/* 6 — CALCULADORA */
+
+function calcularCrescimento(){
+
+  const inscritos=Number(document.getElementById("inscritos").value);
+  const ganho=Number(document.getElementById("ganho").value);
+  const dias=Number(document.getElementById("dias").value);
+
+  if(!inscritos || !ganho || !dias){
+    document.getElementById("crescimento").innerText=
+      "Preencha todos os campos.";
+    return;
+  }
+
+  const novos=ganho*dias;
+  const total=inscritos+novos;
+
+  document.getElementById("crescimento").innerHTML=
+`📈 Resultado estimado
+
+Inscritos atuais: ${inscritos.toLocaleString("pt-BR")}
+Novos inscritos: ${novos.toLocaleString("pt-BR")}
+Total estimado: ${total.toLocaleString("pt-BR")}
+
+⚠️ É apenas uma projeção matemática. O crescimento real pode variar.`;
+}
+
+
+/* 7 — SHORTS */
+
+function gerarShorts(){
+
+  const tema=document.getElementById("shortTema").value;
+
+  const ideias={
+    "Free Fire":[
+      "3 erros que fazem você perder uma troca",
+      "Testando uma sensibilidade diferente",
+      "O que acontece se eu usar apenas uma arma?",
+      "Minha melhor jogada em 15 segundos",
+      "Desafio: conseguir uma capa improvável"
+    ],
+
+    "Minecraft":[
+      "Você sabia que isso existe?",
+      "A seed que parece impossível",
+      "Construindo algo em 30 segundos",
+      "O erro que todo iniciante comete",
+      "Testando uma mecânica estranha"
+    ],
+
+    "Roblox":[
+      "Você conhecia esse segredo?",
+      "O desafio mais estranho que encontrei",
+      "Tentando vencer sem usar determinado item",
+      "3 coisas que você precisa testar",
+      "O que acontece se eu fizer isso?"
+    ],
+
+    "Gaming":[
+      "O momento mais inesperado da partida",
+      "3 dicas que podem melhorar sua gameplay",
+      "O desafio que parecia impossível",
+      "Testando uma estratégia diferente",
+      "Você faria isso no jogo?"
+    ]
+  };
+
+  document.getElementById("shorts").innerText=
+    ideias[tema].map((x,i)=>`${i+1}. ${x}`).join("\n\n");
+}
+
+
+/* 8 — COPIAR */
+
+function copiarTudo(){
+
+  const secoes=[
+    "🎯 TÍTULOS\n"+document.getElementById("titulos").innerText,
+    "🔥 HASHTAGS\n"+document.getElementById("hashtags").innerText,
+    "🏷️ PALAVRAS-CHAVE\n"+document.getElementById("keywords").innerText,
+    "📝 DESCRIÇÃO\n"+document.getElementById("descricao").innerText,
+    "🎮 GAMING\n"+document.getElementById("gaming").innerText,
+    "💡 SHORTS\n"+document.getElementById("shorts").innerText
+  ];
+
+  const texto=secoes.join("\n\n--------------------\n\n");
+
+  navigator.clipboard.writeText(texto).then(()=>{
+    document.getElementById("copia").innerText=
+      "✅ Tudo copiado! Agora você pode colar onde quiser.";
+  }).catch(()=>{
+    document.getElementById("copia").innerText=
+      "❌ Não foi possível copiar automaticamente.";
+  });
+}
+
+</script>
+
+</body>
+</html>
