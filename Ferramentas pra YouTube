@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Creator Gamer Tools - ferramentas gratuitas para YouTube e Free Fire.">
+<title>Creator Gamer Tools</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080808;
+  color: #fff;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 35px 15px;
+  background: linear-gradient(180deg, #151515, #080808);
+  border-bottom: 1px solid #292929;
+}
+
+.logo {
+  font-size: 34px;
+  font-weight: 900;
+  color: #00ff88;
+  text-shadow: 0 0 15px #00ff88;
+}
+
+header p {
+  color: #aaa;
+  margin-top: 8px;
+}
+
+.container {
+  width: 95%;
+  max-width: 1100px;
+  margin: 25px auto;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.tool {
+  background: #111;
+  border: 1px solid #292929;
+  border-radius: 16px;
+  padding: 22px;
+  transition: .25s;
+}
+
+.tool:hover {
+  transform: translateY(-4px);
+  border-color: #00ff88;
+  box-shadow: 0 0 20px rgba(0,255,136,.12);
+}
+
+.tool h2 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.tool p {
+  color: #999;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  background: #090909;
+  color: white;
+  border: 1px solid #333;
+  border-radius: 10px;
+  outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #00ff88;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: #00ff88;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 15px rgba(0,255,136,.4);
+}
+
+.copy {
+  background: #222;
+  color: #00ff88;
+  border: 1px solid #333;
+}
+
+.result {
+  margin-top: 12px;
+  padding: 13px;
+  background: #090909;
+  border-radius: 10px;
+  border: 1px solid #292929;
+  color: #ddd;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  min-height: 45px;
+}
+
+footer {
+  text-align: center;
+  color: #666;
+  padding: 35px 15px;
+  margin-top: 30px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #062b1c;
+  color: #00ff88;
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+@media(max-width:600px) {
+  .logo {
+    font-size: 27px;
+  }
+
+  .tools {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎮 CREATOR GAMER TOOLS</div>
+  <p>Ferramentas para YouTube, Shorts e Free Fire 🚀</p>
+</header>
+
+<main class="container">
+
+<div class="tools">
+
+<!-- 1 TÍTULOS -->
+<section class="tool">
+  <span class="badge">YOUTUBE</span>
+  <h2>🎬 Gerador de Títulos</h2>
+  <p>Crie ideias de títulos para seus vídeos.</p>
+
+  <input id="tituloTema" placeholder="Ex: Free Fire dando capa">
+
+  <button onclick="gerarTitulo()">GERAR TÍTULOS</button>
+
+  <div id="tituloResultado" class="result">Seu resultado aparecerá aqui...</div>
+
+  <button class="copy" onclick="copiar('tituloResultado')">📋 COPIAR</button>
+</section>
+
+
+<!-- 2 HASHTAGS -->
+<section class="tool">
+  <span class="badge">SEO</span>
+  <h2>#️⃣ Gerador de Hashtags</h2>
+  <p>Gere hashtags relacionadas ao seu conteúdo.</p>
+
+  <input id="hashtagTema" placeholder="Ex: Free Fire">
+
+  <button onclick="gerarHashtags()">GERAR HASHTAGS</button>
+
+  <div id="hashtagResultado" class="result">Seu resultado aparecerá aqui...</div>
+
+  <button class="copy" onclick="copiar('hashtagResultado')">📋 COPIAR</button>
+</section>
+
+
+<!-- 3 PALAVRAS-CHAVE -->
+<section class="tool">
+  <span class="badge">SEO</span>
+  <h2>🏷️ Palavras-chave</h2>
+  <p>Encontre palavras-chave para seu vídeo.</p>
+
+  <input id="keywordTema" placeholder="Ex: Minecraft">
+
+  <button onclick="gerarKeywords()">GERAR PALAVRAS</button>
+
+  <div id="keywordResultado" class="result">Seu resultado aparecerá aqui...</div>
+
+  <button class="copy" onclick="copiar('keywordResultado')">📋 COPIAR</button>
+</section>
+
+
+<!-- 4 DESCRIÇÃO -->
+<section class="tool">
+  <span class="badge">YOUTUBE</span>
+  <h2>📝 Gerador de Descrição</h2>
+  <p>Crie uma descrição básica otimizada.</p>
+
+  <input id="descricaoTema" placeholder="Ex: Minha partida de Free Fire">
+
+  <button onclick="gerarDescricao()">GERAR DESCRIÇÃO</button>
+
+  <div id="descricaoResultado" class="result">Seu resultado aparecerá aqui...</div>
+
+  <button class="copy" onclick="copiar('descricaoResultado')">📋 COPIAR</button>
+</section>
+
+
+<!-- 5 IDEIAS -->
+<section class="tool">
+  <span class="badge">SHORTS</span>
+  <h2>💡 Ideias para Shorts</h2>
+  <p>Gere ideias rápidas para seus próximos Shorts.</p>
+
+  <input id="ideiaTema" placeholder="Ex: Free Fire">
+
+  <button onclick="gerarIdeias()">GERAR IDEIAS</button>
+
+  <div id="ideiaResultado" class="result">Seu resultado aparecerá aqui...</div>
+
+  <button class="copy" onclick="copiar('ideiaResultado')">📋 COPIAR</button>
+</section>
+
+
+<!-- 6 FREE FIRE -->
+<section class="tool">
+  <span class="badge">FREE FIRE</span>
+  <h2>🎯 Configuração Free Fire</h2>
+  <p>Gere uma configuração inicial para testar.</p>
+
+  <select id="estiloFF">
+    <option value="balanceada">Balanceada</option>
+    <option value="capa">Foco em capa</option>
+    <option value="precisao">Foco em precisão</option>
+  </select>
+
+  <button onclick="gerarFF()">GERAR CONFIGURAÇÃO</button>
+
+  <div id="ffResultado" class="result">Sua configuração aparecerá aqui...</div>
+
+  <button class="copy" onclick="copiar('ffResultado')">📋 COPIAR</button>
+</section>
+
+
+<!-- 7 CALCULADORA -->
+<section class="tool">
+  <span class="badge">ANÁLISE</span>
+  <h2>📊 Crescimento do Canal</h2>
+  <p>Faça uma estimativa simples de crescimento.</p>
+
+  <input id="inscritos" type="number" placeholder="Inscritos atuais">
+
+  <input id="ganhoDia" type="number" placeholder="Novos inscritos por dia">
+
+  <input id="dias" type="number" placeholder="Quantidade de dias">
+
+  <button onclick="calcular()">CALCULAR</button>
+
+  <div id="calcResultado" class="result">Resultado aparecerá aqui...</div>
+</section>
+
+</div>
+</main>
+
+
+<footer>
+  © 2026 Creator Gamer Tools — Feito para criadores 🎮
+</footer>
+
+
+<script>
+
+function pegar(id) {
+  return document.getElementById(id);
+}
+
+
+// TÍTULOS
+function gerarTitulo() {
+
+  const tema = pegar("tituloTema").value.trim();
+
+  if (!tema) {
+    pegar("tituloResultado").textContent =
+      "Digite um tema primeiro.";
+    return;
+  }
+
+  const titulos = [
+    `🔥 VOCÊ NÃO VAI ACREDITAR NO QUE ACONTECEU: ${tema}!`,
+    `😱 EU NÃO ESPERAVA ISSO EM ${tema}!`,
+    `🚨 O MOMENTO MAIS INSANO: ${tema}`,
+    `🔥 ISSO MUDOU TUDO EM ${tema}!`,
+    `😳 TENTEI ${tema} E OLHA NO QUE DEU!`,
+    `🎯 O SEGREDO POR TRÁS DE ${tema}`,
+    `🏆 CONSEGUI FAZER ISSO EM ${tema}!`
+  ];
+
+  pegar("tituloResultado").textContent =
+    titulos.join("\n\n");
+}
+
+
+// HASHTAGS
+function gerarHashtags() {
+
+  const tema = pegar("hashtagTema").value.trim();
+
+  if (!tema) {
+    pegar("hashtagResultado").textContent =
+      "Digite um tema primeiro.";
+    return;
+  }
+
+  const base = tema.replace(/\s+/g, "");
+
+  const hashtags = [
+    "#" + base,
+    "#gaming",
+    "#gamer",
+    "#shorts",
+    "#youtube",
+    "#youtubeshorts",
+    "#viral",
+    "#games",
+    "#gamingbrasil",
+    "#brasil",
+    "#gameplay",
+    "#videogame",
+    "#creator"
+  ];
+
+  pegar("hashtagResultado").textContent =
+    hashtags.join(" ");
+}
+
+
+// KEYWORDS
+function gerarKeywords() {
+
+  const tema = pegar("keywordTema").value.trim();
+
+  if (!tema) {
+    pegar("keywordResultado").textContent =
+      "Digite um tema primeiro.";
+    return;
+  }
+
+  const palavras = [
+    tema,
+    `${tema} 2026`,
+    `${tema gameplay`,
+    `${tema tutorial`,
+    `${tema dicas`,
+    `${tema shorts`,
+    `${tema brasil`,
+    `melhor ${tema}`,
+    `${tema para iniciantes`,
+    `${tema atualizado`,
+    `${tema mobile`,
+    `${tema vídeo`
+  ];
+
+  pegar("keywordResultado").textContent =
+    palavras.join(", ");
+}
+
+
+// DESCRIÇÃO
+function gerarDescricao() {
+
+  const tema = pegar("descricaoTema").value.trim();
+
+  if (!tema) {
+    pegar("descricaoResultado").textContent =
+      "Digite um tema primeiro.";
+    return;
+  }
+
+  const texto =
+`🔥 ${tema}
+
+Neste vídeo você vai conferir um conteúdo completo sobre ${tema}!
+
+Se você curtir o vídeo:
+👍 Deixe o like
+💬 Comente sua opinião
+🔔 Inscreva-se no canal
+
+🎮 Conteúdo gamer, Shorts e muito mais!
+
+#gaming #shorts #youtube`;
+
+  pegar("descricaoResultado").textContent = texto;
+}
+
+
+// IDEIAS
+function gerarIdeias() {
+
+  const tema = pegar("ideiaTema").value.trim();
+
+  if (!tema) {
+    pegar("ideiaResultado").textContent =
+      "Digite um tema primeiro.";
+    return;
+  }
+
+  const ideias = [
+    `🔥 O maior erro que todo jogador de ${tema} comete`,
+    `😱 Testei algo estranho em ${tema}`,
+    `🎯 3 dicas para melhorar no ${tema}`,
+    `🚨 Você sabia disso sobre ${tema}?`,
+    `😂 O momento mais engraçado de ${tema}`,
+    `🏆 Minha melhor jogada em ${tema}`,
+    `👀 5 coisas que você precisa saber sobre ${tema}`,
+    `⚡ Desafio: tente fazer isso em ${tema}`
+  ];
+
+  pegar("ideiaResultado").textContent =
+    ideias.join("\n\n");
+}
+
+
+// FREE FIRE
+function gerarFF() {
+
+  const estilo = pegar("estiloFF").value;
+
+  let config;
+
+  if (estilo === "capa") {
+
+    config =
+`🎯 CONFIGURAÇÃO — FOCO EM CAPA
+
+Geral: 190
+Red Dot: 185
+Mira 2x: 175
+Mira 4x: 160
+Mira AWM: 95
+Olhadinha: 180
+
+⚠️ Use como ponto de partida e ajuste conforme seu aparelho e sua forma de jogar.`;
+
+  } else if (estilo === "precisao") {
+
+    config =
+`🎯 CONFIGURAÇÃO — PRECISÃO
+
+Geral: 175
+Red Dot: 165
+Mira 2x: 155
+Mira 4x: 145
+Mira AWM: 85
+Olhadinha: 160
+
+⚠️ Faça testes no treinamento e ajuste gradualmente.`;
+
+  } else {
+
+    config =
+`🎯 CONFIGURAÇÃO — BALANCEADA
+
+Geral: 180
+Red Dot: 175
+Mira 2x: 165
+Mira 4x: 150
+Mira AWM: 90
+Olhadinha: 170
+
+⚠️ A sensibilidade ideal varia conforme aparelho, FPS e preferência.`;
+  }
+
+  pegar("ffResultado").textContent = config;
+}
+
+
+// CALCULADORA
+function calcular() {
+
+  const inscritos =
+    Number(pegar("inscritos").value);
+
+  const ganho =
+    Number(pegar("ganhoDia").value);
+
+  const dias =
+    Number(pegar("dias").value);
+
+  if (
+    inscritos < 0 ||
+    ganho < 0 ||
+    dias <= 0 ||
+    !Number.isFinite(inscritos) ||
+    !Number.isFinite(ganho) ||
+    !Number.isFinite(dias)
+  ) {
+    pegar("calcResultado").textContent =
+      "Preencha todos os campos corretamente.";
+    return;
+  }
+
+  const crescimento = ganho * dias;
+  const total = inscritos + crescimento;
+
+  pegar("calcResultado").textContent =
+`📊 RESULTADO
+
+Inscritos atuais: ${inscritos.toLocaleString("pt-BR")}
+
+Novos inscritos estimados:
+${crescimento.toLocaleString("pt-BR")}
+
+Total estimado após ${dias} dias:
+${total.toLocaleString("pt-BR")}
+
+⚠️ É uma estimativa matemática. O crescimento real pode variar.`;
+}
+
+
+// COPIAR
+function copiar(id) {
+
+  const texto =
+    pegar(id).textContent;
+
+  if (
+    !texto ||
+    texto.includes("aparecerá aqui")
+  ) {
+    alert("Gere um resultado primeiro!");
+    return;
+  }
+
+  navigator.clipboard.writeText(texto)
+    .then(() => {
+      alert("✅ Copiado!");
+    })
+    .catch(() => {
+      alert("Não foi possível copiar automaticamente.");
+    });
+}
+
+</script>
+
+</body>
+</html>
